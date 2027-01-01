@@ -1738,14 +1738,19 @@ function locate(el,body,offset,left=0){
  el.style.transform='translate3d('+(x-r-left)+'px,'+(y-r-offset)+'px,0)';
  report(el,id)
 }
+let heroRadius,heroSpan;
 function measureHero(){
  heroY=topOf(helm);heroSize=helm.offsetWidth;
- const n=Math.round(min(1580,heroSize*1.36*min(2,max(1.28,devicePixelRatio))));
+ heroRadius=(mobile?min(W*.345,H*.193):min(H*.319,W*.231))*.84;
+ heroSpan=max(heroSize*1.36,heroRadius*4.44);
+ globe.style.width=globe.style.height=heroSpan+'px';
+ globe.style.inset=(heroSize-heroSpan)/2+'px';
+ const n=Math.round(min(1580,heroSpan*min(2,max(1.28,devicePixelRatio))));
  if(globe.width!==n||globe.height!==n)globe.width=globe.height=n;
 }
 function heroPlanet(){
  if(scrollY>heroY+heroSize+60||!heroSize)return;
- const size=heroSize*1.36,r=heroSize*(mobile?.244:.263),c=size*.5,a=clock*.024,bodies=[],pose=poses[11];
+ const size=heroSpan,r=heroRadius,c=size*.5,a=clock*.024,bodies=[],pose=poses[11];
  for(let i=0;i<2;i++){
    const k=i===0?3.44+a*.62:.16+a*.88;
    bodies.push({x:c+r*1.52*cos(k),y:c+r*(.66*sin(k)+.4*cos(k)),r:r*(i?.105:.066),id:12+i,s:1,angle:k,alpha:1})
